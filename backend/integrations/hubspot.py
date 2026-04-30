@@ -133,4 +133,6 @@ async def get_items_hubspot(credentials):
             create_integration_item_metadata_object(response)
         )
     print(f'list_of_contact_integration_item_metadata: {list_of_contact_integration_item_metadata}')
-    return list_of_contact_integration_item_metadata
+    
+    # Returning __dict__ to ensure FastAPI can serialize the response
+    return [item.__dict__ for item in list_of_contact_integration_item_metadata]
